@@ -1,0 +1,655 @@
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Past Simple — Изучаем прошедшее время | 6 класс</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fef6e4;
+    --ink:#001858;
+    --accent:#f582ae;
+    --accent2:#8bd3dd;
+    --yellow:#fde68a;
+    --green:#a4e8c0;
+    --card:#ffffff;
+  }
+  *{font-family:'Nunito',sans-serif;}
+  h1,h2,h3,.display{font-family:'Fredoka',sans-serif;}
+  body{
+    background:
+      radial-gradient(circle at 10% 10%, #fde68a 0, transparent 40%),
+      radial-gradient(circle at 90% 20%, #8bd3dd 0, transparent 35%),
+      radial-gradient(circle at 50% 100%, #f582ae 0, transparent 40%),
+      #fef6e4;
+    color:var(--ink);
+    min-height:100vh;
+  }
+  .blob{
+    position:absolute;border-radius:50%;filter:blur(60px);opacity:.6;z-index:0;
+  }
+  .card{
+    background:var(--card);border-radius:1.5rem;
+    box-shadow:0 20px 40px -20px rgba(0,24,88,.25), 0 2px 0 rgba(0,24,88,.05);
+    border:2px solid rgba(0,24,88,.06);
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,#f582ae 0%,#c975b8 100%);
+    color:white;font-weight:700;transition:.25s;
+    box-shadow:0 10px 25px -8px rgba(245,130,174,.6);
+  }
+  .btn-primary:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 16px 35px -8px rgba(245,130,174,.7);}
+  .btn-primary:active{transform:translateY(0) scale(.98);}
+  .chip{
+    background:linear-gradient(135deg,#fff3d6,#fde68a);color:var(--ink);
+    border-radius:999px;padding:.35rem .9rem;font-weight:700;
+  }
+  .verb-row:nth-child(odd){background:#fff7ed;}
+  .verb-row:hover{background:#fde68a !important;transform:translateX(4px);transition:.2s;}
+  .fade-up{opacity:0;transform:translateY(30px);transition:opacity .7s, transform .7s;}
+  .fade-up.in{opacity:1;transform:none;}
+  .pop{
+    animation:pop .5s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes pop{0%{transform:scale(.7);opacity:0;}100%{transform:scale(1);opacity:1;}}
+  .shake{animation:shake .4s;}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+  .float{animation:float 4s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+  .marker{
+    background:linear-gradient(180deg,transparent 55%,#fde68a 55%);
+    padding:0 .2em;border-radius:.2em;
+  }
+  .flip-card{perspective:1000px;}
+  .flip-inner{transition:transform .6s;transform-style:preserve-3d;position:relative;}
+  .flip-card:hover .flip-inner{transform:rotateY(180deg);}
+  .flip-front,.flip-back{backface-visibility:hidden;position:absolute;inset:0;}
+  .flip-back{transform:rotateY(180deg);}
+  .quiz-option{
+    transition:.2s;border:2px solid rgba(0,24,88,.1);
+  }
+  .quiz-option:hover{border-color:var(--accent);transform:translateY(-2px);}
+  .quiz-option.correct{background:#a4e8c0 !important;border-color:#34d399 !important;}
+  .quiz-option.wrong{background:#fecaca !important;border-color:#f87171 !important;}
+  .progress-bar{transition:width .5s cubic-bezier(.4,0,.2,1);}
+  ::-webkit-scrollbar{width:10px;height:10px;}
+  ::-webkit-scrollbar-track{background:#fde68a;}
+  ::-webkit-scrollbar-thumb{background:var(--accent);border-radius:999px;}
+  .tab-active{background:var(--ink);color:var(--yellow);}
+  details>summary{list-style:none;cursor:pointer;}
+  details>summary::-webkit-details-marker{display:none;}
+  details[open] .arrow{transform:rotate(180deg);}
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- Декоративные блобы -->
+<div class="blob" style="width:300px;height:300px;background:#f582ae;top:100px;left:-100px;"></div>
+<div class="blob" style="width:400px;height:400px;background:#8bd3dd;top:600px;right:-150px;"></div>
+
+<!-- NAV -->
+<nav class="sticky top-0 z-50 backdrop-blur-md bg-white/70 border-b-2 border-[#0018581a]">
+  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#f582ae] to-[#8bd3dd] flex items-center justify-center text-white font-bold text-xl">⏳</div>
+      <span class="display font-bold text-lg">Past Simple</span>
+    </div>
+    <div class="hidden md:flex items-center gap-1">
+      <a href="#theory" class="px-4 py-2 rounded-xl font-semibold hover:bg-[#fde68a] transition">Теория</a>
+      <a href="#verbs" class="px-4 py-2 rounded-xl font-semibold hover:bg-[#fde68a] transition">Глаголы</a>
+      <a href="#quiz" class="px-4 py-2 rounded-xl font-semibold hover:bg-[#fde68a] transition">Тест</a>
+      <a href="#practice" class="px-4 py-2 rounded-xl font-semibold hover:bg-[#fde68a] transition">Практика</a>
+    </div>
+    <a href="#quiz" class="hidden sm:block px-4 py-2 rounded-xl btn-primary text-sm">Начать тест →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="relative max-w-6xl mx-auto px-5 pt-12 pb-8 md:pt-20 md:pb-16">
+  <div class="grid md:grid-cols-2 gap-10 items-center">
+    <div class="relative z-10 fade-up in">
+      <div class="inline-flex items-center gap-2 chip mb-5">📚 Урок английского языка · 6 класс</div>
+      <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-5">
+        Учим <span class="marker">Past Simple</span><br>весело и просто!
+      </h1>
+      <p class="text-lg md:text-xl text-[#0018589a] mb-7 max-w-md">
+        Прошедшее простое время — твой билет в мир рассказов о том, что было вчера, на прошлой неделе или в детстве.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#theory" class="px-6 py-3 rounded-2xl btn-primary inline-flex items-center gap-2">Изучить теорию <span>→</span></a>
+        <a href="#quiz" class="px-6 py-3 rounded-2xl bg-white font-bold border-2 border-[#00185815] hover:border-[#f582ae] transition">Пройти тест</a>
+      </div>
+      <div class="flex gap-6 mt-10">
+        <div>
+          <div class="text-3xl font-bold display">20+</div>
+          <div class="text-sm text-[#00185880]">неправильных глаголов</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold display">10</div>
+          <div class="text-sm text-[#00185880]">вопросов в тесте</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold display">∞</div>
+          <div class="text-sm text-[#00185880]">практика</div>
+        </div>
+      </div>
+    </div>
+    <div class="relative">
+      <div class="float card p-8 md:p-10">
+        <div class="display text-sm text-[#00185880] mb-2">Yesterday I...</div>
+        <div class="text-4xl md:text-5xl font-bold mb-1">play<span class="text-[#f582ae]">ed</span></div>
+        <div class="text-4xl md:text-5xl font-bold mb-1">go → <span class="text-[#f582ae]">went</span></div>
+        <div class="text-4xl md:text-5xl font-bold mb-1">see → <span class="text-[#f582ae]">saw</span></div>
+        <div class="text-4xl md:text-5xl font-bold">eat → <span class="text-[#f582ae]">ate</span> 🍔</div>
+      </div>
+      <div class="absolute -top-5 -right-2 w-24 h-24 rounded-full bg-[#fde68a] flex items-center justify-center text-3xl float" style="animation-delay:1s;">⭐</div>
+      <div class="absolute -bottom-6 -left-4 w-20 h-20 rounded-full bg-[#a4e8c0] flex items-center justify-center text-2xl float" style="animation-delay:2s;">📖</div>
+    </div>
+  </div>
+</header>
+
+<!-- ТЕОРИЯ -->
+<section id="theory" class="max-w-6xl mx-auto px-5 py-16">
+  <div class="text-center mb-12 fade-up">
+    <div class="chip inline-block mb-3">Правила</div>
+    <h2 class="text-4xl md:text-5xl font-bold">Что такое <span class="marker">Past Simple</span>?</h2>
+    <p class="text-lg text-[#00185880] mt-3 max-w-2xl mx-auto">Это время, которое мы используем, когда рассказываем о действиях, которые закончились в прошлом.</p>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-6 mb-10">
+    <div class="card p-6 fade-up">
+      <div class="text-4xl mb-3">📅</div>
+      <h3 class="text-xl font-bold mb-2">Когда?</h3>
+      <p class="text-[#00185899]">Действие произошло в прошлом и завершилось. Часто есть указатели:</p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <span class="chip text-sm">yesterday</span>
+        <span class="chip text-sm">last week</span>
+        <span class="chip text-sm">in 2010</span>
+        <span class="chip text-sm">two days ago</span>
+      </div>
+    </div>
+    <div class="card p-6 fade-up">
+      <div class="text-4xl mb-3">✨</div>
+      <h3 class="text-xl font-bold mb-2">Правильные глаголы</h3>
+      <p class="text-[#00185899] mb-2">Добавляем <b>-ed</b> к основе:</p>
+      <div class="space-y-1 font-mono text-sm">
+        <div>play → play<b class="text-[#f582ae]">ed</b></div>
+        <div>watch → watch<b class="text-[#f582ae]">ed</b></div>
+        <div>study → stud<b class="text-[#f582ae]">ied</b></div>
+        <div>stop → stop<b class="text-[#f582ae]">ped</b></div>
+      </div>
+    </div>
+    <div class="card p-6 fade-up">
+      <div class="text-4xl mb-3">🔥</div>
+      <h3 class="text-xl font-bold mb-2">Неправильные глаголы</h3>
+      <p class="text-[#00185899]">Меняют форму. Их нужно запоминать!</p>
+      <div class="space-y-1 font-mono text-sm mt-3">
+        <div>go → <b class="text-[#f582ae]">went</b></div>
+        <div>have → <b class="text-[#f582ae]">had</b></div>
+        <div>see → <b class="text-[#f582ae]">saw</b></div>
+        <div>make → <b class="text-[#f582ae]">made</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Правила добавления -ed -->
+  <div class="card p-6 md:p-8 fade-up">
+    <h3 class="text-2xl font-bold mb-5">📐 Правила добавления <span class="text-[#f582ae]">-ed</span></h3>
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="flex gap-3 p-4 rounded-xl bg-[#fef6e4]">
+        <span class="text-2xl">➕</span>
+        <div>
+          <b>Просто добавляем -ed</b>
+          <div class="text-sm text-[#00185899] mt-1">work → worked, play → played</div>
+        </div>
+      </div>
+      <div class="flex gap-3 p-4 rounded-xl bg-[#8bd3dd33]">
+        <span class="text-2xl">e ➡️</span>
+        <div>
+          <b>Уже есть -e? Добавляем -d</b>
+          <div class="text-sm text-[#00185899] mt-1">like → liked, smile → smiled</div>
+        </div>
+      </div>
+      <div class="flex gap-3 p-4 rounded-xl bg-[#fde68a66]">
+        <span class="text-2xl">y ➡️ i</span>
+        <div>
+          <b>Согласная + y → -ied</b>
+          <div class="text-sm text-[#00185899] mt-1">study → studied, cry → cried</div>
+        </div>
+      </div>
+      <div class="flex gap-3 p-4 rounded-xl bg-[#a4e8c066]">
+        <span class="text-2xl">🔁</span>
+        <div>
+          <b>Удваиваем согласную</b>
+          <div class="text-sm text-[#00185899] mt-1">stop → stopped, plan → planned</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Схема предложения -->
+  <div class="grid md:grid-cols-2 gap-6 mt-10">
+    <div class="card p-6 md:p-8 fade-up">
+      <div class="chip mb-3">Утверждение (+)</div>
+      <div class="display text-2xl font-bold mb-4">Подлежащее + V2</div>
+      <div class="bg-[#fef6e4] p-4 rounded-xl font-mono text-lg">
+        I <b class="text-[#f582ae]">played</b> football yesterday.
+      </div>
+      <div class="bg-[#fef6e4] p-4 rounded-xl font-mono text-lg mt-2">
+        She <b class="text-[#f582ae]">went</b> to school.
+      </div>
+    </div>
+    <div class="card p-6 md:p-8 fade-up">
+      <div class="chip mb-3">Отрицание (−)</div>
+      <div class="display text-2xl font-bold mb-4">Подл. + <span class="text-[#f582ae]">did not</span> + V1</div>
+      <div class="bg-[#fef6e4] p-4 rounded-xl font-mono text-lg">
+        I <b class="text-[#8bd3dd]">didn't</b> play football.
+      </div>
+      <div class="bg-[#fef6e4] p-4 rounded-xl font-mono text-lg mt-2">
+        She <b class="text-[#8bd3dd]">didn't</b> go to school.
+      </div>
+    </div>
+    <div class="card p-6 md:p-8 fade-up">
+      <div class="chip mb-3">Вопрос (?)</div>
+      <div class="display text-2xl font-bold mb-4"><span class="text-[#f582ae]">Did</span> + подл. + V1?</div>
+      <div class="bg-[#fef6e4] p-4 rounded-xl font-mono text-lg">
+        <b class="text-[#a4e8c0]">Did</b> you play football?
+      </div>
+      <div class="bg-[#fef6e4] p-4 rounded-xl font-mono text-lg mt-2">
+        <b class="text-[#a4e8c0]">Did</b> she go to school?
+      </div>
+    </div>
+    <div class="card p-6 md:p-8 fade-up bg-gradient-to-br from-[#fde68a] to-[#f582ae33]">
+      <div class="chip mb-3">⚠️ Важно!</div>
+      <p class="font-bold text-lg mb-2">В вопросе и отрицании глагол стоит в начальной форме (V1)!</p>
+      <div class="font-mono text-sm bg-white/60 p-3 rounded-lg">
+        ❌ Did she <b>went</b>?<br>
+        ✅ Did she <b>go</b>?
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- НЕПРАВИЛЬНЫЕ ГЛАГОЛЫ -->
+<section id="verbs" class="max-w-6xl mx-auto px-5 py-16">
+  <div class="text-center mb-10 fade-up">
+    <div class="chip inline-block mb-3">Карточки</div>
+    <h2 class="text-4xl md:text-5xl font-bold">Неправильные глаголы</h2>
+    <p class="text-lg text-[#00185880] mt-3">Наведи на карточку, чтобы увидеть перевод!</p>
+  </div>
+
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-10" id="verbs-grid"></div>
+
+  <div class="card p-6 md:p-8 fade-up">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+      <h3 class="text-2xl font-bold">📋 Полная таблица</h3>
+      <input id="verb-search" type="text" placeholder="Поиск глагола..." class="px-4 py-2 rounded-xl border-2 border-[#00185815] focus:border-[#f582ae] outline-none w-full sm:w-64">
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead>
+          <tr class="text-[#00185880] text-sm uppercase tracking-wider">
+            <th class="py-3 pr-4">#</th>
+            <th class="py-3 pr-4">V1 (infinitive)</th>
+            <th class="py-3 pr-4">V2 (Past Simple)</th>
+            <th class="py-3 pr-4">Перевод</th>
+          </tr>
+        </thead>
+        <tbody id="verb-table"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ТЕСТ -->
+<section id="quiz" class="max-w-6xl mx-auto px-5 py-16">
+  <div class="text-center mb-10 fade-up">
+    <div class="chip inline-block mb-3">Проверь себя</div>
+    <h2 class="text-4xl md:text-5xl font-bold">Интерактивный тест 🎯</h2>
+    <p class="text-lg text-[#00185880] mt-3">10 вопросов на знание Past Simple</p>
+  </div>
+
+  <div class="card p-6 md:p-10 max-w-3xl mx-auto fade-up">
+    <!-- Прогресс -->
+    <div class="flex items-center justify-between mb-2 text-sm font-bold">
+      <span id="q-counter">Вопрос 1 из 10</span>
+      <span id="q-score">Счёт: 0</span>
+    </div>
+    <div class="h-3 bg-[#00185810] rounded-full mb-7 overflow-hidden">
+      <div id="q-progress" class="progress-bar h-full bg-gradient-to-r from-[#f582ae] to-[#8bd3dd]" style="width:10%"></div>
+    </div>
+
+    <div id="quiz-body">
+      <div class="text-2xl md:text-3xl font-bold mb-6 display" id="q-text"></div>
+      <div id="q-options" class="grid gap-3"></div>
+      <div id="q-feedback" class="mt-5"></div>
+      <div class="flex justify-end mt-6">
+        <button id="q-next" class="px-6 py-3 rounded-xl btn-primary opacity-50 pointer-events-none">Дальше →</button>
+      </div>
+    </div>
+
+    <!-- Результат -->
+    <div id="quiz-result" class="hidden text-center py-6"></div>
+  </div>
+</section>
+
+<!-- ПРАКТИКА: Заполни пропуски -->
+<section id="practice" class="max-w-6xl mx-auto px-5 py-16">
+  <div class="text-center mb-10 fade-up">
+    <div class="chip inline-block mb-3">Практика</div>
+    <h2 class="text-4xl md:text-5xl font-bold">Заполни пропуски ✍️</h2>
+    <p class="text-lg text-[#00185880] mt-3">Вставь глагол в Past Simple</p>
+  </div>
+
+  <div class="card p-6 md:p-10 max-w-3xl mx-auto fade-up">
+    <div id="fill-questions" class="space-y-5"></div>
+    <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
+      <div id="fill-stats" class="font-bold text-lg">Правильно: <span id="fill-correct">0</span> / <span id="fill-total">0</span></div>
+      <button id="fill-check" class="px-6 py-3 rounded-xl btn-primary">Проверить ответы</button>
+    </div>
+  </div>
+</section>
+
+<!-- ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ -->
+<section class="max-w-4xl mx-auto px-5 py-16">
+  <div class="text-center mb-10 fade-up">
+    <div class="chip inline-block mb-3">FAQ</div>
+    <h2 class="text-4xl md:text-5xl font-bold">Частые вопросы</h2>
+  </div>
+  <div class="space-y-3" id="faq"></div>
+</section>
+
+<footer class="max-w-6xl mx-auto px-5 pb-10">
+  <div class="card p-8 md:p-10 text-center bg-gradient-to-br from-[#001858] to-[#001858cc] text-white">
+    <div class="text-3xl mb-3">🎓</div>
+    <h3 class="text-2xl md:text-3xl font-bold display mb-2">Ты молодец, что дошёл до конца!</h3>
+    <p class="opacity-80 max-w-xl mx-auto">Past Simple — это основа рассказов на английском. Чем больше ты практикуешься, тем лучше говоришь. Удачи на уроках! 🌟</p>
+    <div class="flex flex-wrap justify-center gap-3 mt-6">
+      <a href="#theory" class="px-5 py-2 rounded-xl bg-white text-[#001858] font-bold hover:scale-105 transition">Теория</a>
+      <a href="#verbs" class="px-5 py-2 rounded-xl bg-[#f582ae] font-bold hover:scale-105 transition">Глаголы</a>
+      <a href="#quiz" class="px-5 py-2 rounded-xl bg-[#fde68a] text-[#001858] font-bold hover:scale-105 transition">Тест</a>
+    </div>
+    <p class="mt-6 text-sm opacity-60">© Past Simple · Урок для 6 класса · Сделано с ❤️</p>
+  </div>
+</footer>
+
+<script>
+// ============= ДАННЫЕ =============
+const verbs = [
+  ['be','was/were','быть'],
+  ['have','had','иметь'],
+  ['do','did','делать'],
+  ['go','went','идти'],
+  ['see','saw','видеть'],
+  ['give','gave','давать'],
+  ['take','took','брать'],
+  ['make','made','делать/создавать'],
+  ['come','came','приходить'],
+  ['know','knew','знать'],
+  ['get','got','получать'],
+  ['find','found','находить'],
+  ['think','thought','думать'],
+  ['say','said','говорить'],
+  ['tell','told','рассказывать'],
+  ['become','became','становиться'],
+  ['leave','left','уходить/оставлять'],
+  ['feel','felt','чувствовать'],
+  ['put','put','класть'],
+  ['bring','brought','приносить'],
+  ['begin','began','начинать'],
+  ['keep','kept','хранить/держать'],
+  ['hold','held','держать'],
+  ['write','wrote','писать'],
+  ['stand','stood','стоять'],
+  ['hear','heard','слышать'],
+  ['let','let','позволять'],
+  ['mean','meant','значить'],
+  ['set','set','ставить/устанавливать'],
+  ['meet','met','встречать'],
+  ['run','ran','бегать'],
+  ['pay','paid','платить'],
+  ['sit','sat','сидеть'],
+  ['speak','spoke','говорить'],
+  ['buy','bought','покупать'],
+  ['read','read','читать'],
+  ['spend','spent','тратить'],
+  ['eat','ate','есть'],
+  ['drink','drank','пить'],
+  ['sleep','slept','спать'],
+];
+
+// ============= КАРТОЧКИ ГЛАГОЛОВ =============
+const verbsGrid = document.getElementById('verbs-grid');
+verbs.slice(0,15).forEach((v,i)=>{
+  const card = document.createElement('div');
+  card.className = 'flip-card h-28 cursor-pointer fade-up';
+  card.innerHTML = `
+    <div class="flip-inner w-full h-full">
+      <div class="flip-front card flex flex-col items-center justify-center p-3 bg-gradient-to-br from-white to-[#fef6e4]">
+        <div class="text-xs text-[#00185880] font-bold uppercase">V1</div>
+        <div class="text-xl font-bold">${v[0]}</div>
+        <div class="text-xs mt-1 opacity-50">↻ наведи</div>
+      </div>
+      <div class="flip-back card flex flex-col items-center justify-center p-3 bg-gradient-to-br from-[#f582ae] to-[#c975b8] text-white">
+        <div class="text-xs uppercase opacity-80">V2</div>
+        <div class="text-xl font-bold">${v[1]}</div>
+        <div class="text-xs mt-1 opacity-90">${v[2]}</div>
+      </div>
+    </div>`;
+  verbsGrid.appendChild(card);
+});
+
+// ============= ТАБЛИЦА ГЛАГОЛОВ =============
+const verbTable = document.getElementById('verb-table');
+function renderTable(list){
+  verbTable.innerHTML = '';
+  list.forEach((v,i)=>{
+    const tr = document.createElement('tr');
+    tr.className = 'verb-row transition';
+    tr.innerHTML = `
+      <td class="py-3 pr-4 text-[#00185880] font-mono text-sm">${i+1}</td>
+      <td class="py-3 pr-4 font-bold">${v[0]}</td>
+      <td class="py-3 pr-4 font-bold text-[#f582ae]">${v[1]}</td>
+      <td class="py-3 pr-4 text-[#00185899]">${v[2]}</td>`;
+    verbTable.appendChild(tr);
+  });
+}
+renderTable(verbs);
+document.getElementById('verb-search').addEventListener('input', e=>{
+  const q = e.target.value.toLowerCase();
+  renderTable(verbs.filter(v => v[0].includes(q) || v[1].includes(q) || v[2].toLowerCase().includes(q)));
+});
+
+// ============= ТЕСТ =============
+const questions = [
+  {q:'Вчера я ___ футбольный матч.', opts:['watch','watched','watching','watches'], a:1},
+  {q:'She ___ to school by bus yesterday.', opts:['go','goes','went','gone'], a:2},
+  {q:'They ___ pizza for dinner last night.', opts:['eat','ate','eated','eaten'], a:1},
+  {q:'___ you ___ TV last night?', opts:['Did/watched','Do/watch','Did/watch','Does/watch'], a:2},
+  {q:'We ___ not go to the park yesterday.', opts:['was','did','do','are'], a:1},
+  {q:'I ___ my homework two hours ago.', opts:['do','did','done','does'], a:1},
+  {q:'He ___ a beautiful song at the concert.', opts:['sing','sang','singed','sung'], a:1},
+  {q:'My family ___ to London last summer.', opts:['travel','travels','travelled','travelling'], a:2},
+  {q:'___ she ___ the book? — Yes, she did.', opts:['Did/read','Did/readed','Do/read','Does/read'], a:0},
+  {q:'Yesterday we ___ at home and ___ a film.', opts:['stay/watched','stayed/watch','stayed/watched','stayed/watched'], a:3},
+];
+
+let qIndex = 0, score = 0, answered = false;
+const qCounter = document.getElementById('q-counter');
+const qScore = document.getElementById('q-score');
+const qProgress = document.getElementById('q-progress');
+const qText = document.getElementById('q-text');
+const qOptions = document.getElementById('q-options');
+const qFeedback = document.getElementById('q-feedback');
+const qNext = document.getElementById('q-next');
+const quizBody = document.getElementById('quiz-body');
+const quizResult = document.getElementById('quiz-result');
+
+function renderQuestion(){
+  answered = false;
+  qNext.classList.add('opacity-50','pointer-events-none');
+  const q = questions[qIndex];
+  qCounter.textContent = `Вопрос ${qIndex+1} из ${questions.length}`;
+  qScore.textContent = `Счёт: ${score}`;
+  qProgress.style.width = `${((qIndex)/questions.length)*100}%`;
+  qText.textContent = q.q;
+  qOptions.innerHTML = '';
+  qFeedback.innerHTML = '';
+  q.opts.forEach((opt,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option text-left px-4 py-3 rounded-xl font-semibold bg-[#fef6e4] cursor-pointer';
+    btn.textContent = opt;
+    btn.onclick = ()=>chooseOption(i, btn);
+    qOptions.appendChild(btn);
+  });
+}
+
+function chooseOption(i, btn){
+  if(answered) return;
+  answered = true;
+  qNext.classList.remove('opacity-50','pointer-events-none');
+  const q = questions[qIndex];
+  const opts = qOptions.querySelectorAll('.quiz-option');
+  if(i === q.a){
+    btn.classList.add('correct');
+    score++;
+    qFeedback.innerHTML = `<div class="pop p-4 rounded-xl bg-[#a4e8c0] font-bold">🎉 Верно! Молодец!</div>`;
+  } else {
+    btn.classList.add('wrong','shake');
+    opts[q.a].classList.add('correct');
+    qFeedback.innerHTML = `<div class="pop p-4 rounded-xl bg-[#fecaca] font-bold">😅 Не совсем! Правильный ответ: <u>${q.opts[q.a]}</u></div>`;
+  }
+  qScore.textContent = `Счёт: ${score}`;
+  qProgress.style.width = `${((qIndex+1)/questions.length)*100}%`;
+}
+
+qNext.onclick = ()=>{
+  if(qIndex < questions.length-1){
+    qIndex++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+};
+
+function showResult(){
+  quizBody.classList.add('hidden');
+  quizResult.classList.remove('hidden');
+  const pct = Math.round((score/questions.length)*100);
+  let emoji = '🌟', msg = 'Отлично! Ты знаешь Past Simple!', col = '#a4e8c0';
+  if(pct < 50){ emoji='💪'; msg='Не расстраивайся! Повтори теорию и попробуй снова.'; col='#fecaca'; }
+  else if(pct < 80){ emoji='👍'; msg='Хорошо! Но есть, что улучшить.'; col='#fde68a'; }
+  quizResult.innerHTML = `
+    <div class="text-6xl mb-3">${emoji}</div>
+    <div class="text-3xl font-bold display mb-2">${score} / ${questions.length}</div>
+    <div class="text-lg text-[#00185899] mb-5">${pct}% правильных</div>
+    <div class="p-5 rounded-2xl mb-6" style="background:${col}">${msg}</div>
+    <button id="retry" class="px-6 py-3 rounded-xl btn-primary">Пройти заново ↺</button>
+  `;
+  document.getElementById('retry').onclick = ()=>{
+    qIndex = 0; score = 0;
+    quizBody.classList.remove('hidden');
+    quizResult.classList.add('hidden');
+    renderQuestion();
+  };
+}
+
+renderQuestion();
+
+// ============= ЗАПОЛНИ ПРОПУСКИ =============
+const fillQs = [
+  {sentence:'Yesterday I ___ (play) football with friends.', answer:'played'},
+  {sentence:'She ___ (go) to the cinema last Sunday.', answer:'went'},
+  {sentence:'We ___ (watch) a great movie two days ago.', answer:'watched'},
+  {sentence:'He ___ (eat) an apple for breakfast.', answer:'ate'},
+  {sentence:'They ___ (not / go) to school yesterday.', answer:'didn\'t go'},
+  {sentence:'___ you (see) my pen? — Yes, I did.', answer:'Did'},
+  {sentence:'My mother ___ (make) a cake last weekend.', answer:'made'},
+  {sentence:'I ___ (study) English for two hours yesterday.', answer:'studied'},
+];
+
+const fillContainer = document.getElementById('fill-questions');
+fillQs.forEach((q,i)=>{
+  const parts = q.sentence.split('___');
+  const div = document.createElement('div');
+  div.className = 'flex flex-wrap items-center gap-2 pb-4 border-b-2 border-dashed border-[#00185810]';
+  div.innerHTML = `
+    <span class="text-sm font-bold text-[#f582ae]">${i+1}.</span>
+    <span>${parts[0]}</span>
+    <input data-i="${i}" type="text" placeholder="..." class="fill-input px-3 py-2 rounded-lg border-2 border-[#00185815] focus:border-[#f582ae] outline-none w-32 font-bold text-center">
+    <span>${parts[1]||''}</span>
+    <span class="fill-feedback ml-2 font-bold"></span>
+  `;
+  fillContainer.appendChild(div);
+});
+
+document.getElementById('fill-total').textContent = fillQs.length;
+
+document.getElementById('fill-check').onclick = ()=>{
+  let correct = 0;
+  document.querySelectorAll('.fill-input').forEach(inp=>{
+    const i = +inp.dataset.i;
+    const val = inp.value.trim().toLowerCase();
+    const fb = inp.parentElement.querySelector('.fill-feedback');
+    if(val === fillQs[i].answer.toLowerCase()){
+      inp.style.borderColor = '#34d399';
+      inp.style.background = '#a4e8c033';
+      fb.textContent = '✓';
+      fb.style.color = '#10b981';
+      correct++;
+    } else {
+      inp.style.borderColor = '#f87171';
+      inp.style.background = '#fecaca33';
+      fb.textContent = '✗ ('+fillQs[i].answer+')';
+      fb.style.color = '#ef4444';
+    }
+  });
+  document.getElementById('fill-correct').textContent = correct;
+};
+
+// ============= FAQ =============
+const faqs = [
+  ['Зачем нужно Past Simple?','Чтобы рассказывать о том, что случилось в прошлом: вчера, на прошлой неделе, в 2020 году или в детстве.'],
+  ['Как понять — глагол правильный или нет?','Правильные образуются по правилу (+ed), неправильные нужно запоминать. Их около 200, но в школе изучают 50-70 самых частых.'],
+  ['Почему в вопросе мы говорим "Did you go", а не "Did you went"?','Потому что did уже показывает прошедшее время, поэтому основной глагол стоит в начальной форме.'],
+  ['Что значит "be" в Past Simple?','У глагола be две формы: was (для I, he, she, it) и were (для we, they, you).'],
+];
+const faqContainer = document.getElementById('faq');
+faqs.forEach(f=>{
+  const d = document.createElement('details');
+  d.className = 'card p-5 fade-up';
+  d.innerHTML = `
+    <summary class="flex items-center justify-between font-bold text-lg">
+      <span>${f[0]}</span>
+      <span class="arrow transition">⌄</span>
+    </summary>
+    <p class="mt-3 text-[#00185899] leading-relaxed">${f[1]}</p>`;
+  faqContainer.appendChild(d);
+});
+
+// ============= АНИМАЦИИ ПОЯВЛЕНИЯ =============
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>{
+  if(!el.classList.contains('in')) obs.observe(el);
+});
+
+// Плавный скролл
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.onclick = e=>{
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+  };
+});
+</script>
+</body>
+</html>
